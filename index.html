@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferrule Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Ferrule Generator</h1>
+        <form id="shapeForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="length">Length: <span class="required">*</span></label>
+                    <input type="number" id="length" name="length" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="largeDiameter">Large Diameter: <span class="required">*</span></label>
+                    <input type="number" id="largeDiameter" name="largeDiameter" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="smallDiameter">Small Diameter: <span class="required">*</span></label>
+                    <input type="number" id="smallDiameter" name="smallDiameter" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="xValues">Line coordinates from left to right (comma-separated):</label>
+                    <input type="text" id="xValues" name="xValues" placeholder="e.g., 10, 20, 30">
+                </div>
+                <div class="form-group">
+                    <label for="coveValues">Cove Values (comma-separated pairs):</label>
+                    <input type="text" id="coveValues" name="coveValues" placeholder="e.g., 15-25, 30-40">
+                </div>
+                <div class="full-width">
+                    <div class="form-check mt-4">
+                        <input class="form-check-input" type="checkbox" id="hideDimensions">
+                        <label class="form-check-label" for="hideDimensions">
+                            Hide Dimensions
+                        </label>
+                    </div>
+                </div>
+                <div class="full-width button-container">
+                    <button type="submit" class="action-button">Draw Shape</button>
+                </div>
+            </div>
+        </form>
+        <canvas id="shapeCanvas" width="500" height="500"></canvas>
+        <div class="button-container">
+            <button id="exportButton" class="action-button">Export to PNG</button>
+        </div>
+        <div class="button-container">
+            <button id="exportSettingsButton" class="action-button">Export Settings</button>
+            <input type="file" id="importSettingsInput" class="action-button" style="display: none;">
+            <button id="importSettingsButton" class="action-button">Import Settings</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
